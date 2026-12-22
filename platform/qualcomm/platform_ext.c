@@ -896,6 +896,11 @@ int platform_create_interface_attributes(struct nl_msg **msg_ptr, wifi_radio_inf
         return RETURN_ERR;
     }
 #if defined(CONFIG_MLO)
+    if (vap->vap_mode != wifi_vap_mode_ap) {
+	wifi_hal_info_print("%s:%d:Skipping MLD addr for vap index:%d (mode:%d)\n", __func__,
+			__LINE__, vap->vap_index, vap->vap_mode);
+	return RETURN_OK;
+    }
     if (qca_get_vap_mld_addr(vap, mld_mac_addr) == RETURN_ERR) {
         return RETURN_ERR;
     }
